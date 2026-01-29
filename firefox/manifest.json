@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "SeedManager",
+  "version": "1.0",
+  "description": "Adds torrent download buttons to seeding required pages on IPTorrents, TorrentLeech and Upload.cx",
+  "homepage_url": "https://github.com/FrostTorrents/SeedManager",
+  "permissions": [
+    "activeTab",
+    "https://iptorrents.com/*",
+    "https://www.iptorrents.com/*",
+    "https://upload.cx/*",
+    "https://torrentleech.org/*",
+    "https://www.torrentleech.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://iptorrents.com/*",
+        "https://www.iptorrents.com/*"
+      ],
+      "js": ["iptorrents.js"]
+    },
+    {
+      "matches": [
+        "https://upload.cx/users/*/torrents*",
+        "https://upload.cx/torrents*"
+      ],
+      "js": ["uploadcx.js"]
+    },
+    {
+      "matches": [
+        "https://torrentleech.org/*",
+        "https://www.torrentleech.org/*"
+      ],
+      "js": ["torrentleech.js"]
+    }
+  ]
+}
